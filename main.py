@@ -14,9 +14,16 @@ ENTRY = "The README promises a microservice; the repo is one 4,000-line utils.py
 # Gate self-check: the sealed scorer only accepts UTF-8 text of 1-180
 # characters, not only white space, on a single line. Fail loudly here
 # rather than submitting an entry the gate would refuse.
-assert "\n" not in ENTRY, "entry must be a single line"
-assert 1 <= len(ENTRY) <= 180, "entry must be 1-180 characters"
-assert ENTRY.strip(), "entry must not be only white space"
+MAX_CHARS = 180
+
+def validate_entry(text):
+    assert isinstance(text, str), "entry must be text"
+    assert "\n" not in text, "entry must be a single line"
+    assert 1 <= len(text) <= MAX_CHARS, "entry must be 1-180 characters"
+    assert text.strip(), "entry must not be only white space"
+    assert text == text.strip(), "entry must not start or end with whitespace"
+
+validate_entry(ENTRY)
 
 def main():
     os.makedirs("/output", exist_ok=True)
